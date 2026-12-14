@@ -37,16 +37,16 @@ def compute_digest(payload: str, iterations: int) -> str:
 ```
 
 На ее основе нужно реализовать **4 функции**, каждая из которых возвращает `list[TaskResult]`, отсортированный по `task_id`:
-
-  1. **`process_sync(tasks: list[TaskItem]) -> list[TaskResult]`**
+  * **`process_sync(tasks: list[TaskItem]) -> list[TaskResult]`**
      * последовательно для каждой задачи вызывает `time.sleep(task.io_delay)` и `compute_digest(...)`.
-  2. **`process_threads(tasks: list[TaskItem], max_workers: int = 8) -> list[TaskResult]`**
+  * **`process_threads(tasks: list[TaskItem], max_workers: int = 8) -> list[TaskResult]`**
      * выполняет задачи через `ThreadPoolExecutor` (используя `time.sleep` и `compute_digest`).
-  3. **`process_processes(tasks: list[TaskItem], max_workers: int = 4) -> list[TaskResult]`**
+  * **`process_processes(tasks: list[TaskItem], max_workers: int = 4) -> list[TaskResult]`**
      * выполняет задачи через `ProcessPoolExecutor` (используя `time.sleep` и `compute_digest`).
-  4. **`async def process_async(tasks: list[TaskItem], concurrency_limit: int = 16) -> list[TaskResult]`**
+  * **`async def process_async(tasks: list[TaskItem], concurrency_limit: int = 16) -> list[TaskResult]`**
      * ограничивает количество одновременно выполняемых задач;
      * внутри корутины использует неблокирующий `await asyncio.sleep(task.io_delay)` и вызывает `compute_digest(...)`.
+
 
 5. Скрипт замеров (`benchmark.py`)
 
